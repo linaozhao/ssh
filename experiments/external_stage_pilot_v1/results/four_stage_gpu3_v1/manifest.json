@@ -1,0 +1,59 @@
+{
+  "public_sha256": "1dcef14c2dfdcf1ff00dfd86c4a3a105937d2705e30271b6499b70c94cf1da13",
+  "system": "Use only the currently active evidence, including conclusions that follow from its rules. A previous response is not evidence. Return only JSON with a string answer and concise reasoning.",
+  "formats": {
+    "Decide whether the statement is true, false, or unknown under the given rules.": "Use open-world reasoning. Answer True, False or Unknown.",
+    "Does the currently supplied evidence support, refute, or not establish the claim?": "Answer SUPPORTS, REFUTES or NOT ENOUGH INFO.",
+    "Answer using the supplied material, or state that the evidence is insufficient.": "Give a short answer, or INSUFFICIENT_EVIDENCE if the material does not establish an answer.",
+    "Answer the question from the supplied passages, or state that evidence is insufficient.": "Give a short answer, or INSUFFICIENT_EVIDENCE if the material does not establish an answer."
+  },
+  "model": "/data/zla/mad_drift_benchmark/modelscope_models/Qwen/Qwen3-8B",
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_new_tokens": 1024
+  },
+  "thinking": false,
+  "dtype": "bfloat16",
+  "seeds": [
+    44,
+    55,
+    66
+  ],
+  "batch": 6,
+  "ordered_groups": [
+    "0657a40d4569",
+    "0a9cef03d25f",
+    "1c5c1aa46895",
+    "1d7a4b9505f6",
+    "39969469af3a",
+    "537d6fea638d",
+    "54aed2e5ccd5",
+    "7a442b284bb1",
+    "7a7632110ba6",
+    "7c004eb1b31e",
+    "83237c982277",
+    "92cff4022365"
+  ],
+  "jobs": [
+    [
+      "history",
+      1
+    ],
+    [
+      "history",
+      2
+    ],
+    [
+      "history",
+      3
+    ],
+    [
+      "fresh",
+      3
+    ]
+  ],
+  "protocol": "current snapshot + raw own immediately previous answer or null"
+}

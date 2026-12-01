@@ -1,5 +1,7 @@
 # English-First Multi-Constraint Attribute Filter Generator
 
+Four-dataset MAD experiments: [current status, artifacts, and next protocol (Chinese)](experiments/four_private_t3_v1/HANDOFF_ZH.md).
+
 This project generates deterministic boolean-attribute filtering items for MAD Constraint Drift benchmark development.
 The formal task representation is language-independent, while the current generator realizes each task directly in English.
 

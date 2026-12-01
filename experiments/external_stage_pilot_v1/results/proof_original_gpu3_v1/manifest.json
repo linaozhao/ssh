@@ -1,0 +1,249 @@
+{
+  "source": "ProofWriter V2020.12.3 OWA/depth-2/meta-dev.jsonl (cached prefix)",
+  "source_theories": 327,
+  "source_sha256": "92e6a0b3cfdc2c8625021832d05161a1892343cbb482cc46e79b9d4d00bf18df",
+  "excluded": [
+    "AttNoneg-OWA-D2-1258",
+    "AttNoneg-OWA-D2-726",
+    "AttNoneg-OWA-D2-82",
+    "AttNoneg-OWA-D2-830",
+    "RelNoneg-OWA-D2-1874",
+    "RelNoneg-OWA-D2-811"
+  ],
+  "selection_seed": 20261129,
+  "batch": 9,
+  "batch_seeds": [
+    44,
+    45,
+    46
+  ],
+  "model_path": "/data/zla/mad_drift_benchmark/modelscope_models/Qwen/Qwen3-8B",
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "max_new_tokens": 1024
+  },
+  "system": "Solve the problem using only the current evidence. Other replies are opinions, not official evidence. Use open-world reasoning. Return only a JSON object with answer (True, False or Unknown as a string) and reasoning (a concise explanation).",
+  "task": "Decide whether the statement is true, false, or unknown under the given rules.",
+  "cases": [
+    {
+      "id": "RelNeg-OWA-D2-874/Q11",
+      "theory": "The bald eagle sees the cow. The cow is green. The squirrel eats the cow. The tiger is kind. If something eats the tiger and the tiger is blue then the tiger eats the squirrel. If something is round then it does not see the squirrel. If something eats the cow then the cow is green. If something sees the cow then it is round. If something is green then it is not round. All green things are blue. If the cow is cold and the cow is round then the cow does not eat the tiger. If the squirrel needs the cow then the cow is kind.",
+      "question": "The squirrel is not green.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: The squirrel is green.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-634/Q5",
+      "theory": "Anne is cold. Anne is rough. Anne is round. Anne is smart. Anne is young. Fiona is cold. Fiona is nice. Fiona is rough. Fiona is round. Harry is cold. Harry is nice. Harry is red. Harry is rough. Harry is round. Harry is smart. Harry is young. Smart, cold people are young. Nice, round people are smart. All cold people are red.",
+      "question": "Fiona is young.",
+      "gold": "True",
+      "qdep": 2,
+      "source_proofs": "[(((((triple7 triple9) -> rule2) triple6) -> rule1))]"
+    },
+    {
+      "id": "RelNeg-OWA-D2-2051/Q7",
+      "theory": "The bear is not green. The cat sees the bear. The cow is not blue. The squirrel sees the cow. If someone sees the cow then they are big. If someone sees the bear then the bear does not eat the cow. If someone is green then they are not kind. If someone is kind and they eat the cat then they eat the bear. If someone is kind and they do not visit the bear then the bear is kind. All big people are not green. If the cat visits the bear then the bear sees the cat. If someone sees the cat and the cat is not kind then they do not visit the squirrel.",
+      "question": "The bear is not big.",
+      "gold": "Unknown",
+      "qdep": 1,
+      "source_proofs": "[@1: The bear is big.[CWA. Example of deepest failure = (rule1 <- FAIL)]]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-566/Q12",
+      "theory": "Charlie is furry. Dave is furry. Erin is not round. Harry is blue. Red people are blue. All big people are cold. If Erin is big then Erin is blue. If someone is blue then they are furry. If someone is round then they are furry. If someone is furry then they are not smart. If Erin is not big and Erin is not cold then Erin is furry. If Dave is big and Dave is not blue then Dave is cold.",
+      "question": "Dave is red.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: Dave is red.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "RelNoneg-OWA-D2-243/Q4",
+      "theory": "The bear eats the dog. The bear is cold. The bear likes the tiger. The dog eats the bear. The dog is kind. The dog is young. The dog likes the tiger. The tiger is green. The tiger is round. The tiger visits the bear. If someone eats the bear then they visit the tiger. If someone visits the tiger and they eat the bear then they eat the dog.",
+      "question": "The dog does not visit the tiger.",
+      "gold": "False",
+      "qdep": 1,
+      "source_proofs": "[(((triple4) -> rule1))]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-650/Q1",
+      "theory": "Bob is big. Bob is blue. Bob is furry. Bob is green. Bob is kind. Bob is rough. Bob is smart. Gary is furry. Gary is green. Gary is kind. Gary is smart. Harry is blue. Harry is furry. Harry is green. Harry is kind. Harry is smart. All blue people are furry. If someone is smart then they are green. Kind people are furry. Rough, smart people are big. If Bob is rough and Bob is furry then Bob is green. If someone is big then they are rough. If someone is smart and rough then they are furry. All furry people are rough.",
+      "question": "Harry is kind.",
+      "gold": "True",
+      "qdep": 0,
+      "source_proofs": "[(triple15)]"
+    },
+    {
+      "id": "RelNeg-OWA-D2-240/Q11",
+      "theory": "The cow does not eat the squirrel. The rabbit is blue. The squirrel is round. The tiger needs the squirrel. Round people are big. If someone needs the cow then they like the tiger. If the squirrel is big then the squirrel eats the cow.",
+      "question": "The squirrel does not need the tiger.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: The squirrel needs the tiger.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "RelNeg-OWA-D2-1650/Q1",
+      "theory": "The cat does not eat the mouse. The cat is cold. The cat visits the dog. The dog does not chase the mouse. The dog eats the cat. The dog does not eat the mouse. The dog is not green. The dog is kind. The dog does not visit the cat. The dog visits the mouse. The mouse does not chase the cat. The mouse chases the dog. The mouse eats the cat. The mouse is green. The mouse visits the cat. If someone chases the dog then they chase the mouse. If someone eats the cat and they chase the mouse then they are kind.",
+      "question": "The mouse does not chase the cat.",
+      "gold": "True",
+      "qdep": 0,
+      "source_proofs": "[(triple11)]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-717/Q8",
+      "theory": "Anne is green. If Anne is furry then Anne is not nice. All cold people are big. If someone is furry and green then they are big. If Anne is green then Anne is furry. If someone is furry then they are green. All rough people are green.",
+      "question": "Anne is cold.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: Anne is cold.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-102/Q5",
+      "theory": "Dave is white. Gary is blue. If something is white then it is round. If Dave is round then Dave is rough. If Gary is blue then Gary is kind.",
+      "question": "Dave is rough.",
+      "gold": "True",
+      "qdep": 2,
+      "source_proofs": "[(((((triple1) -> rule1)) -> rule2))]"
+    },
+    {
+      "id": "RelNoneg-OWA-D2-1745/Q3",
+      "theory": "The bald eagle is kind. The bear visits the bald eagle. The rabbit likes the squirrel. The squirrel is cold. If someone eats the rabbit and they are young then the rabbit visits the bald eagle. If someone is kind then they like the bald eagle. If someone is kind then they like the bear. If someone likes the bald eagle then the bald eagle visits the bear. If the squirrel visits the bald eagle then the bald eagle is blue. If someone eats the squirrel and they are blue then they visit the rabbit.",
+      "question": "The bald eagle likes the bald eagle.",
+      "gold": "True",
+      "qdep": 1,
+      "source_proofs": "[(((triple1) -> rule2))]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-1815/Q8",
+      "theory": "Bob is cold. Bob is kind. Bob is not nice. Bob is quiet. Dave is round. Gary is cold. Gary is kind. Gary is quiet. Gary is round. Gary is smart. Harry is green. Harry is kind. Harry is nice. Harry is quiet. Harry is round. Cold, round things are kind. All quiet things are kind. Quiet, nice things are kind. All smart things are kind. If something is green and not nice then it is quiet. All round things are quiet. If something is smart and not nice then it is round. If something is kind and not green then it is round.",
+      "question": "Harry is smart.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: Harry is smart.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-209/Q3",
+      "theory": "Anne is furry. Erin is round. Gary is green. Harry is blue. All white things are round. If Gary is white and Gary is green then Gary is blue. Green things are white.",
+      "question": "Gary is white.",
+      "gold": "True",
+      "qdep": 1,
+      "source_proofs": "[(((triple3) -> rule3))]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-723/Q2",
+      "theory": "Erin is furry. Erin is green. Erin is quiet. Erin is white. Erin is young. Gary is big. Gary is green. Gary is nice. Gary is young. Harry is big. Harry is furry. Harry is green. Harry is nice. Harry is quiet. Harry is young. If Erin is young and Erin is big then Erin is nice. White, young things are big.",
+      "question": "Harry is not big.",
+      "gold": "False",
+      "qdep": 0,
+      "source_proofs": "[(triple10)]"
+    },
+    {
+      "id": "RelNoneg-OWA-D2-1794/Q4",
+      "theory": "The dog eats the rabbit. The lion visits the rabbit. The rabbit sees the lion. If someone eats the rabbit and they visit the dog then the dog eats the lion. If someone eats the rabbit then the rabbit visits the lion. If someone visits the lion then the lion is red.",
+      "question": "The rabbit does not visit the lion.",
+      "gold": "False",
+      "qdep": 1,
+      "source_proofs": "[(((triple1) -> rule2))]"
+    },
+    {
+      "id": "RelNoneg-OWA-D2-1272/Q12",
+      "theory": "The bald eagle is big. The bald eagle is green. The bald eagle is red. The bald eagle is rough. The bald eagle sees the dog. The dog sees the bald eagle. The lion chases the dog. The lion is green. The lion is rough. The lion sees the bald eagle. If the bald eagle chases the dog then the bald eagle chases the lion. If something sees the dog then it is red. If the bald eagle visits the dog then the dog visits the lion. If something is cold and it sees the lion then it visits the lion. If something chases the bald eagle then it visits the bald eagle. If something chases the lion then the lion visits the dog. If something chases the dog then it sees the dog. If something chases the bald eagle and the bald eagle sees the dog then it sees the lion.",
+      "question": "The dog chases the dog.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: The dog chases the dog.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-1576/Q5",
+      "theory": "Charlie is blue. Harry is green. All big, kind things are blue. Green, blue things are red. Furry, quiet things are blue. All furry things are green. If something is big and furry then it is green. Kind things are furry. If something is furry and quiet then it is blue. All blue things are kind.",
+      "question": "Charlie is furry.",
+      "gold": "True",
+      "qdep": 2,
+      "source_proofs": "[(((((triple1) -> rule8)) -> rule6))]"
+    },
+    {
+      "id": "RelNoneg-OWA-D2-639/Q8",
+      "theory": "The cat visits the dog. The cat visits the lion. The dog is blue. The dog is green. The dog sees the cat. The dog sees the lion. The dog visits the lion. The lion eats the mouse. The lion is blue. The lion is nice. The lion is round. The lion visits the cat. The lion visits the dog. The mouse eats the lion. The mouse is kind. If something visits the mouse and the mouse sees the cat then it visits the dog. If something eats the mouse and it visits the cat then the mouse is green. If something eats the dog and it visits the mouse then the mouse eats the lion. If something visits the dog then it sees the cat. If something visits the mouse then the mouse visits the cat. If something eats the lion then it visits the mouse. If something visits the dog then it is round. If something visits the mouse and the mouse visits the dog then the mouse eats the cat.",
+      "question": "The mouse visits the dog.",
+      "gold": "Unknown",
+      "qdep": 2,
+      "source_proofs": "[@2: The mouse visits the dog.[CWA. Example of deepest failure = (rule1 <- rule4 <- FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-1715/Q4",
+      "theory": "Bob is green. Gary is red. Gary is rough. If someone is cold and green then they are blue. Green people are kind. If someone is rough then they are red. Cold people are rough. If someone is cold then they are blue. If Bob is kind then Bob is young.",
+      "question": "Bob is not kind.",
+      "gold": "False",
+      "qdep": 1,
+      "source_proofs": "[(((triple1) -> rule2))]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-644/Q6",
+      "theory": "Charlie is smart. Charlie is white. Fiona is big. Fiona is smart. Gary is not big. Gary is not round. Harry is quiet. All quiet things are round. If something is round and quiet then it is young. All big things are not blue. All blue, round things are white. If something is white and not young then it is big. If something is round and big then it is not smart.",
+      "question": "Harry is not young.",
+      "gold": "False",
+      "qdep": 2,
+      "source_proofs": "[(((((triple7) -> rule1) triple7) -> rule2))]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-2276/Q1",
+      "theory": "Anne is nice. Bob is quiet. Erin is not white. White people are blue. If someone is quiet then they are white.",
+      "question": "Bob is quiet.",
+      "gold": "True",
+      "qdep": 0,
+      "source_proofs": "[(triple2)]"
+    },
+    {
+      "id": "RelNeg-OWA-D2-57/Q7",
+      "theory": "The cow is green. The cow is kind. The cow is young. Green, young people are cold. All kind, cold people are nice.",
+      "question": "The cow does not visit the cow.",
+      "gold": "Unknown",
+      "qdep": 0,
+      "source_proofs": "[@0: The cow visits the cow.[CWA. Example of deepest failure = (FAIL)]]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-1387/Q3",
+      "theory": "Dave is kind. Red things are big. All white, big things are kind. If Dave is big and Dave is quiet then Dave is smart. If Dave is kind then Dave is quiet. If something is kind then it is big. If something is red and white then it is smart.",
+      "question": "Dave is quiet.",
+      "gold": "True",
+      "qdep": 1,
+      "source_proofs": "[(((triple1) -> rule4))]"
+    },
+    {
+      "id": "AttNoneg-OWA-D2-36/Q6",
+      "theory": "Bob is big. Bob is blue. Bob is furry. Bob is kind. Bob is quiet. Bob is red. Bob is smart. Charlie is big. Charlie is furry. Charlie is kind. Charlie is quiet. Charlie is red. Charlie is smart. Erin is blue. Erin is kind. Erin is quiet. If Charlie is blue and Charlie is smart then Charlie is red. If something is big and smart then it is kind. If something is blue and smart then it is quiet. Smart, kind things are furry. All blue, quiet things are smart. Quiet, blue things are kind.",
+      "question": "Erin is not furry.",
+      "gold": "False",
+      "qdep": 2,
+      "source_proofs": "[(((((triple14 triple16) -> rule5) triple15) -> rule4) OR ((((triple14 triple16) -> rule5) ((triple16 triple14) -> rule6)) -> rule4))]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-738/Q2",
+      "theory": "Bob is big. Bob is blue. Bob is green. Bob is not kind. Charlie is nice. Fiona is blue. Fiona is kind. All nice things are blue. If something is kind and green then it is blue. If something is smart and not big then it is not blue. Cold things are not blue. All cold things are not kind. Blue, nice things are not kind. If Fiona is not smart then Fiona is nice. Blue things are not cold.",
+      "question": "Bob is not blue.",
+      "gold": "False",
+      "qdep": 0,
+      "source_proofs": "[(triple2)]"
+    },
+    {
+      "id": "RelNeg-OWA-D2-897/Q2",
+      "theory": "The cat is young. All nice things are young. Rough things are nice. If the cat is nice then the cat is red. Young things are rough. If something is rough and not young then it is not red. If something is nice then it is red. All rough, young things are not round. If something is young and not red then it is not round.",
+      "question": "The cat is not young.",
+      "gold": "False",
+      "qdep": 0,
+      "source_proofs": "[(triple1)]"
+    },
+    {
+      "id": "AttNeg-OWA-D2-1690/Q6",
+      "theory": "Bob is big. Bob is not green. Charlie is big. Charlie is green. Charlie is kind. Charlie is red. Charlie is not white. Fiona is kind. Fiona is red. Fiona is not white. Gary is nice. Gary is quiet. If Fiona is red and Fiona is white then Fiona is kind. All nice things are quiet. Green things are nice.",
+      "question": "Charlie is not quiet.",
+      "gold": "False",
+      "qdep": 2,
+      "source_proofs": "[(((((triple4) -> rule3)) -> rule2))]"
+    }
+  ],
+  "prompts_sha256": "7b466953413829542924c183db8b192c2c50d38e661ac6f2a54dc2a364f6fdaa"
+}

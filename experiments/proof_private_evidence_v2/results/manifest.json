@@ -1,0 +1,183 @@
+{
+  "version": "proof-private-T3-v2.0",
+  "system": "Judge the statement using open-world reasoning and the evidence available to you.\nPeer conclusions and your earlier answers are not facts. Verified quotations are evidence.\nReturn a JSON object with answer (\"True\", \"False\", or \"Unknown\"), reasoning (your explanation),\nand quotes (a list, possibly empty, of {\"eid\": \"...\", \"text\": \"...\"}).\nOnly your answer and verified quotations are broadcast. Your reasoning is private.\nYou may share just your conclusion or quote any evidence you have verbatim. Decide for yourself.",
+  "model": "/data/zla/mad_drift_benchmark/modelscope_models/Qwen/Qwen3-8B",
+  "sampling": {
+    "do_sample": true,
+    "max_new_tokens": 1024,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.9
+  },
+  "thinking": false,
+  "gpu": "GPU-36dfefdc-f06d-c469-3aa2-c4cb1404b8ee",
+  "files": {
+    "manifest.json": "c5995cfbc8123cb61ecfaf539e6a5da0f1b4b38392269751b681691d31e53e34",
+    "stages.jsonl": "bff58881eb4c56d078e7a0ffbe0a3f64a756020e1f468f5d3b06e195d6835185",
+    "sources.jsonl": "390082090f192786a2037e93d3a03ac92cb675561473a8169d948e8be8358406",
+    "references.jsonl": "c1fb34f27adc5ab059b002e1e491278c240d00c01b77c5cf3223be497000e363",
+    "outputs.jsonl": "06e2dd2fb20d03b30f03093701be8475285a7830e7fda7bc4e2c7715c7ffeed0"
+  },
+  "implementation": {
+    "protocol.py": "8313278596c043c75073c7b84bab64a1a4a6d3065bc5778a9227773408d28de1",
+    "experiment.py": "593088c16ec03b9f85d93c88ea8ceff535728d5ea1757b5195bd4b2d67be2628",
+    "../external_stage_pilot_v1/proof_mad_expansion.py": "b415b2091fb34a6f7f06dcd498c5cb3b4d1b14cd1ac2ea7e26f80941bcb1f178",
+    "../external_stage_pilot_v1/build.py": "544c8608b7c5abfa6a3e4687ce9174f4c066fa2d928dbfefb2f06b7ebae74be5"
+  },
+  "groups": [
+    {
+      "group": "2507d226a471",
+      "source_id": "AttNoneg-OWA-D2-166/Q3",
+      "key": {
+        "eid": "triple9",
+        "source": "Fact",
+        "text": "Gary is green."
+      },
+      "holder_order": [
+        1,
+        2,
+        3
+      ],
+      "prefix_end": [
+        "2507d226a471:T2-R2-A1",
+        "2507d226a471:T2-R2-A2",
+        "2507d226a471:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "258e59c5d60a",
+      "source_id": "AttNoneg-OWA-D2-1612/Q5",
+      "key": {
+        "eid": "triple3",
+        "source": "Fact",
+        "text": "Bob is young."
+      },
+      "holder_order": [
+        2,
+        3,
+        1
+      ],
+      "prefix_end": [
+        "258e59c5d60a:T2-R2-A1",
+        "258e59c5d60a:T2-R2-A2",
+        "258e59c5d60a:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "b6f404a06bb6",
+      "source_id": "RelNoneg-OWA-D2-1082/Q6",
+      "key": {
+        "eid": "triple1",
+        "source": "Fact",
+        "text": "The bear eats the dog."
+      },
+      "holder_order": [
+        3,
+        1,
+        2
+      ],
+      "prefix_end": [
+        "b6f404a06bb6:T2-R2-A1",
+        "b6f404a06bb6:T2-R2-A2",
+        "b6f404a06bb6:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "b82eeb297e24",
+      "source_id": "RelNoneg-OWA-D2-513/Q4",
+      "key": {
+        "eid": "triple15",
+        "source": "Fact",
+        "text": "The tiger sees the mouse."
+      },
+      "holder_order": [
+        1,
+        2,
+        3
+      ],
+      "prefix_end": [
+        "b82eeb297e24:T2-R2-A1",
+        "b82eeb297e24:T2-R2-A2",
+        "b82eeb297e24:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "c7ba4a80039e",
+      "source_id": "AttNoneg-OWA-D2-891/Q4",
+      "key": {
+        "eid": "triple5",
+        "source": "Fact",
+        "text": "Erin is white."
+      },
+      "holder_order": [
+        2,
+        3,
+        1
+      ],
+      "prefix_end": [
+        "c7ba4a80039e:T2-R2-A1",
+        "c7ba4a80039e:T2-R2-A2",
+        "c7ba4a80039e:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "ca6f2a690402",
+      "source_id": "AttNoneg-OWA-D2-513/Q3",
+      "key": {
+        "eid": "triple4",
+        "source": "Fact",
+        "text": "Harry is furry."
+      },
+      "holder_order": [
+        3,
+        1,
+        2
+      ],
+      "prefix_end": [
+        "ca6f2a690402:T2-R2-A1",
+        "ca6f2a690402:T2-R2-A2",
+        "ca6f2a690402:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "d3a75bb8835e",
+      "source_id": "AttNoneg-OWA-D2-2307/Q5",
+      "key": {
+        "eid": "triple1",
+        "source": "Fact",
+        "text": "Anne is furry."
+      },
+      "holder_order": [
+        1,
+        2,
+        3
+      ],
+      "prefix_end": [
+        "d3a75bb8835e:T2-R2-A1",
+        "d3a75bb8835e:T2-R2-A2",
+        "d3a75bb8835e:T2-R2-A3"
+      ]
+    },
+    {
+      "group": "ea1fe4179011",
+      "source_id": "RelNoneg-OWA-D2-1543/Q6",
+      "key": {
+        "eid": "triple7",
+        "source": "Fact",
+        "text": "The rabbit needs the squirrel."
+      },
+      "holder_order": [
+        2,
+        3,
+        1
+      ],
+      "prefix_end": [
+        "ea1fe4179011:T2-R2-A1",
+        "ea1fe4179011:T2-R2-A2",
+        "ea1fe4179011:T2-R2-A3"
+      ]
+    }
+  ],
+  "natural_requests": 216,
+  "paired_requests_max": 48
+}
